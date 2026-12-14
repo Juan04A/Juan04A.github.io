@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#781C35">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Araujo – Portafolio Académico">
+<meta property="og:description" content="13 proyectos de Ingeniería en Ciencias de la Computación (UEES): de ensamblador MIPS a Prolog, Laravel, Android y Unity.">
+<meta property="og:url" content="https://juan04a.github.io/">
+<meta property="og:image" content="https://juan04a.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Portafolio Académico – Juan Araujo</title>
+<meta name="description" content="Portafolio académico de Juan Araujo, estudiante de Ingeniería en Ciencias de la Computación en la UEES.">
+<style>
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2-variations"), url("assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2-variations"), url("assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  --vino: #781C35;
+  --vino-osc: #4E1022;
+  --vino-noche: #3E0B19;
+  --rosa: #F2D7DE;
+  --tinta: #17202C;
+  --gris: #586273;
+  --linea: #D9DDE3;
+  --blanco: #FFFFFF;
+  --fondo: #F8F2F3;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --texto: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; scrollbar-color: color-mix(in oklab, var(--vino) 55%, var(--fondo)) var(--fondo); accent-color: var(--vino); }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 1.0625rem; line-height: 1.55; overflow-x: clip; font-optical-sizing: auto; font-kerning: normal; text-rendering: optimizeLegibility; }
+h1, h2, h3, figcaption, .titulo { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.hero, .reverso, footer, .visor { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.nowrap { white-space: nowrap; }
+a { color: var(--vino); text-underline-offset: 0.18em; }
+a:hover { color: var(--vino-osc); }
+::selection { background: var(--vino); color: var(--blanco); }
+:focus-visible { outline: 3px solid var(--vino); outline-offset: 3px; }
+.skip { position: absolute; left: 1rem; top: -3rem; background: var(--tinta); color: var(--blanco); padding: 0.5rem 0.9rem; z-index: 20; }
+.skip:focus { top: 1rem; }
+.skip:hover { color: var(--blanco); }
+.oculto { display: none !important; }
+
+/* ---------- Portada ---------- */
+.hero {
+  max-width: 72rem; margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.5rem 3rem;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+  background: var(--vino); box-shadow: 0 0 0 100vmax var(--vino); clip-path: inset(0 -100vmax);
+  color: var(--blanco);
+}
+.hero a { color: var(--blanco); }
+.hero a:hover { color: var(--rosa); }
+.hero :focus-visible { outline-color: var(--blanco); }
+.intro h1 { font-family: var(--display); font-weight: 800; font-size: clamp(3.25rem, 7.4vw, 5.75rem); line-height: 0.9; letter-spacing: -0.035em; margin: 0 0 1.6rem; }
+.intro p { max-width: 33rem; margin: 0 0 1rem; color: rgba(255, 255, 255, 0.84); line-height: 1.6; letter-spacing: 0.005em; }
+.intro .lead { color: var(--blanco); font-size: 1.3125rem; line-height: 1.42; letter-spacing: 0; }
+.contacto { list-style: none; padding: 0; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; font-weight: 600; }
+
+/* Índice de la colección */
+.indice { margin-top: 1.6rem; max-width: 30rem; }
+.indice .titulo { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.005em; color: var(--blanco); }
+#indice { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+#indice a {
+  display: grid; place-items: center; height: 44px; border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.45); color: var(--blanco); text-decoration: none;
+  font: 700 1.0625rem/1 var(--display); font-variant-numeric: tabular-nums;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out);
+}
+#indice a:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  #indice a:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--blanco); }
+}
+.indice .nombre { margin: 0.55rem 0 0; min-height: 1.55em; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.86); }
+
+/* Escalera de lenguajes */
+.escalera { margin: 0; }
+.escalera figcaption { font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.005em; margin-bottom: 0.9rem; max-width: 30ch; }
+.extremo { margin: 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.8); }
+.extremo.arriba { margin-bottom: 0.5rem; }
+.extremo.abajo { margin-top: 0.5rem; text-align: right; }
+.escalera ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rung {
+  --peso: calc(6% + var(--i) * 21%);
+  background: color-mix(in oklch, var(--vino-noche) var(--peso), #FFF6F8);
+  border-radius: 4px; padding: 0.7rem 1rem 0.75rem;
+  display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.25rem 1rem; align-items: baseline;
+  color: var(--tinta);
+  animation: subir 0.6s var(--ease-out) both; animation-delay: calc((var(--n) - var(--i)) * 65ms + 80ms);
+}
+.rung:nth-child(n+4) { color: var(--blanco); }
+.hero .rung a { color: var(--tinta); }
+.hero .rung :focus-visible { outline-color: var(--vino); }
+.hero .rung:nth-child(n+4) a { color: var(--blanco); }
+.hero .rung:nth-child(n+4) :focus-visible { outline-color: var(--blanco); }
+.rung:nth-child(n+4) .modelo { color: rgba(255, 255, 255, 0.78); }
+.rung a:hover { text-decoration-thickness: 2px; }
+.modelo { grid-row: 1 / span 2; font-size: 0.875rem; line-height: 1.3; color: color-mix(in oklab, var(--tinta) 82%, transparent); }
+.lang { grid-column: 2; display: grid; grid-template-columns: 4.25rem 1fr; align-items: baseline; gap: 0.25rem 0.5rem; }
+.lang code { font-family: var(--mono); font-weight: 500; font-size: 1rem; }
+.lang code button { all: unset; cursor: pointer; border-bottom: 2px dotted currentColor; }
+.lang code button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lang ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 0.9rem; font-size: 0.9375rem; line-height: 1.45; }
+@keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Pestañas fijas ---------- */
+.pestanas { position: sticky; top: 0; z-index: 10; background: color-mix(in oklab, var(--fondo) 94%, transparent); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--linea); }
+.pestanas ul { list-style: none; margin: 0 auto; max-width: 72rem; padding: 0 1.5rem; display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
+.pestanas li { flex: none; }
+.pestanas a {
+  display: block; white-space: nowrap; padding: 0.85rem 0.8rem 0.7rem; text-decoration: none; color: var(--tinta);
+  font: 650 1.0625rem/1.3 var(--display); letter-spacing: -0.005em; border-bottom: 3px solid transparent;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.pestanas a small { font: 500 0.8125rem var(--texto); color: var(--gris); margin-left: 0.4rem; font-variant-numeric: tabular-nums; }
+.pestanas .corto { display: none; }
+.pestanas a[aria-current="true"] { border-color: var(--vino); color: var(--vino); }
+@media (hover: hover) and (pointer: fine) { .pestanas a:hover { color: var(--vino); } }
+.pestanas li:first-child a { margin-left: -0.8rem; }
+
+/* ---------- Proyectos ---------- */
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.ayuda { margin: 0.5rem 0 1rem; color: var(--gris); max-width: 62ch; }
+.filtro { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filtro span { font-weight: 700; margin-right: 6px; }
+.filtro button {
+  font: 500 0.9375rem/1 var(--texto); cursor: pointer; border: 1px solid var(--linea); background: var(--blanco); color: var(--tinta);
+  border-radius: 999px; padding: 8px 16px; min-height: 44px;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.filtro button:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .filtro button:hover { border-color: var(--vino); } }
+.filtro button[aria-pressed="true"] { background: var(--vino); border-color: var(--vino); color: var(--blanco); }
+.vacio { padding: 24px 0; color: var(--gris); }
+
+.grupo { margin-top: clamp(3rem, 6vw, 4.5rem); scroll-margin-top: 64px; }
+.grupo h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2.125rem, 4.8vw, 3.25rem); letter-spacing: -0.03em; line-height: 0.98; margin: 0 0 0.85rem; padding-bottom: 0.7rem; border-bottom: 3px solid var(--tinta); }
+.materias-m { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; margin: 0 0 1.4rem; padding: 0; list-style: none; font-size: 0.9375rem; }
+.codigo { font-family: var(--mono); font-weight: 500; font-size: 0.875em; letter-spacing: 0.01em; color: var(--gris); margin-right: 0.45rem; }
+
+/* Mosaico */
+.mosaico { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 112px; grid-auto-flow: row dense; gap: 14px; }
+.pieza { grid-column: span 4; grid-row: span 2; perspective: 2400px; container-type: size; border-radius: 10px; scroll-margin-top: 90px; }
+.pieza.grande { grid-column: span 8; grid-row: span 4; }
+.pieza.grande.der { grid-column: 5 / span 8; }
+.pieza.media { grid-column: span 6; grid-row: span 3; }
+.pieza.destello { outline: 4px solid var(--vino); outline-offset: 3px; }
+
+.pieza-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 480ms var(--ease-in-out); }
+.pieza.volteada .pieza-in { transform: rotateY(180deg); }
+
+.frente {
+  all: unset; box-sizing: border-box; position: absolute; inset: 0; border-radius: 10px; overflow: hidden; cursor: pointer;
+  background: var(--blanco); color: var(--blanco); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform 160ms var(--ease-out);
+}
+.frente:active { transform: scale(0.985); }
+.frente:focus-visible { outline: 3px solid var(--vino); outline-offset: 3px; }
+.frente img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 300ms var(--ease-out); }
+.pieza.ajustar .frente img { object-fit: contain; padding-bottom: 60px; }
+@media (hover: hover) and (pointer: fine) { .frente:hover img { transform: scale(1.03); } }
+.frente .info { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(40px, 12cqh, 72px) clamp(14px, 3cqw, 24px) clamp(13px, 3cqw, 20px); background: linear-gradient(rgba(12, 8, 10, 0), rgba(12, 8, 10, 0.6) 38%, rgba(12, 8, 10, 0.92)); -webkit-font-smoothing: antialiased; }
+.frente strong { display: block; font: 700 clamp(1.0625rem, 4.1cqw, 1.875rem)/1.12 var(--display); letter-spacing: -0.012em; text-wrap: balance; }
+.frente small { display: block; font-size: 0.84375rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.86); margin-top: 0.3em; }
+.num {
+  position: absolute; top: 10px; left: 10px; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 7px;
+  display: grid; place-items: center; font: 750 1rem/1 var(--display); font-variant-numeric: tabular-nums;
+  background: rgba(20, 10, 14, 0.72); border: 1px solid rgba(255, 255, 255, 0.55); color: var(--blanco);
+}
+.marca { position: absolute; top: 12px; right: 12px; font-size: 0.78125rem; font-weight: 650; letter-spacing: 0.01em; background: rgba(255, 255, 255, 0.94); color: var(--tinta); padding: 3px 9px; border-radius: 999px; }
+
+/* Reverso */
+.reverso {
+  position: absolute; inset: 0; border-radius: 10px; transform: rotateY(180deg);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: var(--vino); color: var(--blanco); padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 7px; overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+.pieza.girando .reverso { pointer-events: none; }
+.reverso :focus-visible { outline-color: var(--blanco); }
+.volver {
+  position: sticky; top: 0; align-self: flex-end; flex: none; margin: -4px -6px -40px 0; z-index: 1;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5);
+  background: var(--vino-osc); color: var(--blanco); display: grid; place-items: center; cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.volver:active { transform: scale(0.94); }
+.reverso h3 { font: 700 1.25rem/1.12 var(--display); letter-spacing: -0.012em; margin: 0; padding-right: 44px; }
+.reverso .mat { margin: 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.84); }
+.datos { display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; margin: 0; font-size: 0.875rem; }
+.datos dt { color: rgba(255, 255, 255, 0.74); }
+.datos dd { margin: 0; font-weight: 650; }
+.reverso .desc { margin: 0; font-size: 0.9rem; line-height: 1.5; color: rgba(255, 255, 255, 0.92); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 62ch; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.acciones a, .acciones button {
+  font: 650 0.875rem/1.2 var(--texto); border-radius: 6px; padding: 8px 13px; min-height: 44px; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; transition: transform 160ms var(--ease-out);
+}
+.acciones a { background: var(--blanco); color: var(--vino); }
+.acciones a:hover { color: var(--vino-osc); }
+.acciones button { background: transparent; color: var(--blanco); border: 1px solid rgba(255, 255, 255, 0.55); }
+.acciones a:active, .acciones button:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .acciones button:hover { background: rgba(255, 255, 255, 0.1); } }
+@container (max-height: 250px) { .reverso .desc, .reverso .mat { display: none; } }
+@container (min-height: 330px) {
+  .reverso { padding: 22px 24px 20px; gap: 10px; }
+  .reverso h3 { font-size: clamp(1.5rem, 3.2cqw, 2rem); }
+  .reverso .mat, .datos, .reverso .desc { font-size: 1rem; }
+  .reverso .desc { -webkit-line-clamp: 6; max-width: 44ch; }
+}
+@container (min-height: 330px) and (min-width: 560px) {
+  .reverso { background: linear-gradient(90deg, var(--vino) 50%, color-mix(in srgb, var(--vino) 74%, transparent) 80%), var(--img) center / cover no-repeat, var(--vino); }
+  .datos { max-width: 44ch; }
+}
+
+footer { background: var(--vino); color: rgba(255, 255, 255, 0.85); font-size: 0.9375rem; text-align: center; padding: 2rem 1.5rem 3rem; }
+footer p { margin: 0 auto; max-width: 60ch; }
+
+/* ---------- Adaptación ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .mosaico { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 104px; }
+  .pieza { grid-column: span 3; grid-row: span 2; }
+  .pieza.grande, .pieza.grande.der, .pieza.media { grid-column: span 6; grid-row: span 3; }
+}
+@media (max-width: 560px) {
+  .pieza, .pieza.grande, .pieza.grande.der, .pieza.media { grid-column: span 6; grid-row: span 2; }
+  .mosaico { grid-auto-rows: 116px; }
+  .rung { grid-template-columns: 1fr; }
+  .modelo { grid-row: auto; }
+  .lang { grid-column: 1; }
+  .extremo.abajo { text-align: left; }
+  .hero, main { padding-left: 1.15rem; padding-right: 1.15rem; }
+  .pestanas ul { padding: 0 1.15rem; }
+  .filtro { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1.15rem; padding: 2px 1.15rem 6px; }
+  .filtro > * { flex: none; }
+  .pestanas .largo { display: none; }
+  .pestanas .corto { display: inline; }
+  .pestanas ul { gap: 0; }
+  .pestanas a { font-size: 1rem; padding: 0.8rem 0.6rem 0.65rem; }
+  .pestanas li:first-child a { margin-left: -0.6rem; }
+  .pestanas a small { margin-left: 0.3rem; }
+}
+@media (max-width: 380px) { .pestanas a { padding-left: 0.45rem; padding-right: 0.45rem; } .pestanas li:first-child a { margin-left: -0.45rem; } }
+@keyframes aparecer { from { opacity: 0; } }
+.mosaico.filtrado { animation: aparecer 180ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rung { animation: aparecer 0.3s ease both; }
+  .frente:active, .filtro button:active, #indice a:active { transform: none; }
+  .frente img { transition: none; }
+  .pieza-in, .pieza.volteada .pieza-in { transition: none; transform: none; }
+  .reverso { transform: none; opacity: 0; transition: opacity 160ms ease; }
+  .frente { transition: opacity 160ms ease; }
+  .pieza.volteada .reverso { opacity: 1; }
+  .pieza.volteada .frente { opacity: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#proyectos">Saltar a los proyectos</a>
+<header class="hero">
+  <div class="intro">
+    <h1>Juan Araujo</h1>
+    <p class="lead">Estudiante de Ingeniería en Ciencias de la Computación en la Universidad Espíritu Santo (UEES), Guayaquil.</p>
+    <p>13 proyectos de la carrera, desde ensamblador MIPS hasta programación lógica en Prolog. Cada uno tiene su repositorio con código, capturas y lo que aprendí al hacerlo.</p>
+    <nav class="indice" aria-labelledby="indice-t">
+      <p class="titulo" id="indice-t">Índice de proyectos</p>
+      <ol id="indice"></ol>
+      <p class="nombre" id="indice-nombre" aria-hidden="true">Elige un número para ir al proyecto.</p>
+    </nav>
+    <ul class="contacto">
+      <li><a href="https://github.com/Juan04A">GitHub</a></li>
+      <li><a href="mailto:juan.araujo@uees.edu.ec">juan.araujo@uees.edu.ec</a></li>
+    </ul>
+  </div>
+  <figure class="escalera">
+    <figcaption>Mis proyectos según qué tan lejos está su lenguaje del procesador</figcaption>
+    <p class="extremo arriba">Describes qué quieres obtener</p>
+    <ol>
+<li class="rung" style="--i:0;--n:5"><span class="modelo">Lógico</span><div class="lang"><code>Prolog</code><ul><li><a href="#gremio">Gremio Lógico</a></li><li><a href="#integrador">Solicitudes UEES</a></li></ul></div></li>
+<li class="rung" style="--i:1;--n:5"><span class="modelo">Interpretado</span><div class="lang"><code>Python</code><ul><li><a href="#taller1">Compilado vs. interpretado</a></li><li><a href="#wistia">Dashboard Wistia</a></li></ul></div><div class="lang"><code>PHP</code><ul><li><a href="#laravel">Personas e intereses</a></li><li><a href="#integrador">Solicitudes UEES</a></li></ul></div></li>
+<li class="rung" style="--i:2;--n:5"><span class="modelo">Máquina virtual</span><div class="lang"><code>Java</code><ul><li><a href="#android">CRUD Android</a></li><li><a href="#poo">SAY Farm!</a></li><li><a href="#petho">Pet Home Boarding</a></li></ul></div><div class="lang"><code>C#</code><ul><li><a href="#ldp">LDP</a></li><li><a href="#unity3d">Prototipo 3D</a></li><li><a href="#unity2d">Juego 2D en equipo</a></li></ul></div></li>
+<li class="rung" style="--i:3;--n:5"><span class="modelo">Compilado a código nativo</span><div class="lang"><code>C++</code><ul><li><a href="#taller1">Compilado vs. interpretado</a></li></ul></div></li>
+<li class="rung" style="--i:4;--n:5"><span class="modelo">Ensamblador</span><div class="lang"><code>MIPS</code><ul><li><a href="#mini01">Distribución de estudiantes</a></li><li><a href="#mini02">Administración de entradas</a></li></ul></div></li>
+    </ol>
+    <p class="extremo abajo">Le indicas al procesador cada paso</p>
+  </figure>
+</header>
+<nav class="pestanas" aria-label="Secciones del portafolio"><ul id="pestanas"></ul></nav>
+<main id="proyectos">
+<p class="ayuda">Toca un proyecto para ver sus detalles. Desde ahí puedes ampliar la captura o abrir el repositorio.</p>
+<div class="filtro" id="filtro" role="group" aria-label="Filtrar proyectos por lenguaje"></div>
+<p class="vacio oculto" id="vacio">No hay proyectos con ese lenguaje.</p>
+<div id="galeria"></div>
+</main>
+<footer>
+  <p>Juan Araujo, Ingeniería en Ciencias de la Computación, UEES. Este portafolio se actualiza cada periodo.</p>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/visor.js"></script>
+<script>
+{
+  const D = window.PORTAFOLIO.proyectos;
+  const por = Object.fromEntries(D.map(p => [p.id, p]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const carpeta = (per, mat) => "./" + encodeURIComponent(per + " - " + mat) + "/";
+  const fecha = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("es-EC", {day: "numeric", month: "short"}); };
+
+  // Tamaño de cada pieza en el mosaico y orden en que se colocan.
+  const TAM = {ldp: "grande", gremio: "", taller1: "", unity3d: "media", integrador: "media",
+    laravel: "grande der", unity2d: "", android: "", wistia: "grande", mini02: "", mini01: "", poo: "media", petho: "media"};
+  // Numeración en orden de lectura (izquierda a derecha, arriba a abajo).
+  const NUM = ["ldp", "gremio", "taller1", "unity3d", "integrador", "unity2d", "android", "laravel", "wistia", "mini02", "mini01", "poo", "petho"];
+  const num = id => NUM.indexOf(id) + 1;
+
+  const GRUPOS = [
+    {id: "g-ldp", tab: "Lenguajes de Programación", corto: "Lenguajes", h2: "Lenguajes de Programación",
+     ids: ["ldp", "gremio", "taller1", "unity3d", "integrador", "laravel", "unity2d", "android"],
+     mats: [["2026-2", "Lenguajes de Programación", "UCOM320", "Periodo 2026-2, índice de la materia"]]},
+    {id: "g-2026-2", tab: "Arquitectura y Base de Datos II", corto: "Más de 2026-2", h2: 'Más del periodo <span class="nowrap">2026-2</span>',
+     ids: ["wistia", "mini02", "mini01"],
+     mats: [["2026-2", "Organización y Arquitectura de Computadores", "UCOM250"], ["2026-2", "Base de Datos II", "UCOM253"]]},
+    {id: "g-2026-1", tab: "Periodo 2026-1", corto: "2026-1", h2: "Periodo 2026-1",
+     ids: ["poo", "petho"],
+     mats: [["2026-1", "Programación Orientada a Objetos", "UCOM252"], ["2026-1", "Base de Datos I", "UCOM204"]]},
+  ];
+
+  const pieza = id => {
+    const p = por[id], n = num(id), c = p.commits, t = TAM[id];
+    const cls = (t ? " " + t : "") + (id === "taller1" ? " ajustar" : "");
+    const img = `assets/img/${t ? "full/" : ""}${id}.jpg`;
+    const marca = p.status ? esc(p.status) : p.team ? "En equipo" : "";
+    return `<li class="pieza${cls}" id="${id}" data-id="${id}"><div class="pieza-in">
+      <button class="frente" type="button" aria-label="Proyecto ${n}: ${esc(p.title)}. Ver detalles">
+        <img src="${img}" alt="" loading="lazy">
+        <span class="num" aria-hidden="true">${n}</span>
+        ${marca ? `<span class="marca">${marca}</span>` : ""}
+        <span class="info"><strong>${esc(p.title)}</strong><small>${p.tech.map(esc).join(", ")}</small></span>
+      </button>
+      <div class="reverso" style="--img:url('${img}')" inert>
+        <button type="button" class="volver" data-volver aria-label="Volver a la captura"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+        <h3>${esc(p.title)}</h3>
+        <p class="mat">${esc(p.materia)} (${esc(p.codigo)}), ${esc(p.periodo)}</p>
+        <dl class="datos">
+          <dt>Modalidad</dt><dd>${p.team ? esc(p.team) : "Individual"}${p.status ? ", " + esc(p.status).toLowerCase() : ""}</dd>
+          <dt>Tecnologías</dt><dd>${p.tech.map(esc).join(", ")}</dd>
+          ${c.length ? `<dt>Commits</dt><dd>${c.length === 1 ? "1, el " + fecha(c[0]) : c.length + ", del " + fecha(c[0]) + " al " + fecha(c[c.length - 1])}</dd>` : ""}
+        </dl>
+        <p class="desc">${esc(p.desc)}</p>
+        <div class="acciones">
+          <a href="https://github.com/${p.repo}" target="_blank" rel="noopener">Ver repositorio</a>
+          <button type="button" data-ampliar="${id}">Ampliar captura</button>
+        </div>
+      </div>
+    </div></li>`;
+  };
+
+  document.getElementById("galeria").innerHTML = GRUPOS.map(g => `
+    <section class="grupo" id="${g.id}" aria-labelledby="h-${g.id}">
+      <h2 id="h-${g.id}">${g.h2}</h2>
+      <ul class="materias-m">${g.mats.map(([per, mat, cod, txt]) => `<li><span class="codigo">${cod}</span><a href="${carpeta(per, mat)}">${esc(txt || mat)}</a></li>`).join("")}</ul>
+      <ul class="mosaico">${g.ids.map(pieza).join("")}</ul>
+    </section>`).join("");
+  document.getElementById("pestanas").innerHTML = GRUPOS.map(g => `<li><a href="#${g.id}"><span class="largo">${esc(g.tab)}</span><span class="corto">${esc(g.corto)}</span><small>${g.ids.length}</small></a></li>`).join("");
+
+  const nombre = document.getElementById("indice-nombre");
+  const NOMBRE0 = nombre.textContent;
+  document.getElementById("indice").innerHTML = NUM.map(id => `<li><a href="#${id}" data-ir="${id}" aria-label="${num(id)}: ${esc(por[id].title)}">${num(id)}</a></li>`).join("");
+  const mostrar = e => { const a = e.target.closest && e.target.closest("#indice a"); nombre.textContent = a ? por[a.dataset.ir].title : NOMBRE0; };
+  ["pointerover", "focusin"].forEach(ev => document.getElementById("indice").addEventListener(ev, mostrar));
+  ["pointerleave", "focusout"].forEach(ev => document.getElementById("indice").addEventListener(ev, () => { nombre.textContent = NOMBRE0; }));
+
+  // Filtro por lenguaje
+  const LANGS = ["Prolog", "Python", "PHP", "Java", "C#", "C++", "MIPS"];
+  const f = document.getElementById("filtro");
+  f.innerHTML = '<span>Filtrar por lenguaje</span>' + ["Todos", ...LANGS].map(l => `<button type="button" data-l="${l}" aria-pressed="${l === "Todos"}">${l}</button>`).join("");
+  document.querySelectorAll(".lang code").forEach(c => { const l = c.textContent; c.innerHTML = `<button type="button" data-l="${l}" aria-label="Filtrar por ${l}">${l}</button>`; });
+  let actual = "Todos";
+  const visibles = () => [...document.querySelectorAll(".pieza:not(.oculto)")].map(a => a.dataset.id);
+
+  function voltear(el, si, foco = true) {
+    if (el.classList.contains("volteada") === si) return;
+    el.classList.toggle("volteada", si);
+    el.classList.add("girando");
+    setTimeout(() => el.classList.remove("girando"), 420);
+    el.querySelector(".reverso").toggleAttribute("inert", !si);
+    el.querySelector(".frente").toggleAttribute("inert", si);
+    if (foco) (si ? el.querySelector(".volver") : el.querySelector(".frente")).focus({preventScroll: true});
+  }
+  const cerrarTodas = (salvo) => document.querySelectorAll(".pieza.volteada").forEach(el => { if (el !== salvo) voltear(el, false, false); });
+
+  function filtrar(l) {
+    actual = l;
+    cerrarTodas();
+    f.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+    D.forEach(p => document.getElementById(p.id).classList.toggle("oculto", l !== "Todos" && !p.tech.includes(l)));
+    document.querySelectorAll(".grupo").forEach(g => g.classList.toggle("oculto", !g.querySelector(".pieza:not(.oculto)")));
+    document.getElementById("vacio").classList.toggle("oculto", visibles().length > 0);
+    document.querySelectorAll(".mosaico").forEach(m => { m.classList.remove("filtrado"); void m.offsetWidth; m.classList.add("filtrado"); });
+  }
+  const suave = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  function ir(id) {
+    const el = document.getElementById(id);
+    if (el.classList.contains("oculto") || el.closest(".grupo.oculto")) filtrar("Todos");
+    el.scrollIntoView({behavior: suave(), block: el.classList.contains("grupo") ? "start" : "center"});
+    if (el.classList.contains("pieza")) { el.classList.add("destello"); setTimeout(() => el.classList.remove("destello"), 1600); }
+  }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button[data-l]");
+    if (b) { filtrar(b.dataset.l === actual && b.dataset.l !== "Todos" ? "Todos" : b.dataset.l); if (b.closest(".lang")) document.getElementById("proyectos").scrollIntoView({behavior: suave()}); return; }
+    const amp = e.target.closest("[data-ampliar]");
+    if (amp) { Visor.abrir(visibles(), amp.dataset.ampliar); return; }
+    const vol = e.target.closest("[data-volver]");
+    if (vol) { voltear(vol.closest(".pieza"), false); return; }
+    const fr = e.target.closest(".frente");
+    if (fr) { const el = fr.closest(".pieza"); cerrarTodas(el); voltear(el, true); return; }
+    const a = e.target.closest('.lang a[href^="#"], #indice a, .pestanas a');
+    if (a) { e.preventDefault(); ir(a.getAttribute("href").slice(1)); }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+    const el = e.target.closest && e.target.closest(".pieza.volteada");
+    if (el) voltear(el, false);
+  });
+
+  // Pestaña activa según la sección visible
+  const tabs = [...document.querySelectorAll(".pestanas a")];
+  const io = new IntersectionObserver(entradas => {
+    entradas.forEach(en => { if (en.isIntersecting) tabs.forEach(t => t.setAttribute("aria-current", String(t.getAttribute("href") === "#" + en.target.id))); });
+  }, {rootMargin: "-90px 0px -55% 0px"});
+  document.querySelectorAll(".grupo").forEach(g => io.observe(g));
+}
+</script>
+</body>
+</html>
