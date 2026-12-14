@@ -9,6 +9,7 @@ Este portafolio reúne los proyectos que he desarrollado a lo largo de la carrer
 ### 2026-2
 - [Lenguajes de Programación](./2026-2%20-%20Lenguajes%20de%20Programaci%C3%B3n/)
 - [Organización y Arquitectura de Computadores](./2026-2%20-%20Organizaci%C3%B3n%20y%20Arquitectura%20de%20Computadores/)
+- [Base de Datos II](./2026-2%20-%20Base%20de%20Datos%20II/)
 
 ### 2026-1
 - [Programación Orientada a Objetos](./2026-1%20-%20Programaci%C3%B3n%20Orientada%20a%20Objetos/)
